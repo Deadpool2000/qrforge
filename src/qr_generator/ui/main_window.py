@@ -1,4 +1,4 @@
-"""Main application window for QR Code Studio."""
+"""Main application window for QRForge."""
 
 from __future__ import annotations
 

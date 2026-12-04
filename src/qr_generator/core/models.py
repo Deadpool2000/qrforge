@@ -1,4 +1,4 @@
-"""Domain models and configuration dataclasses for QR Code Studio."""
+"""Domain models and configuration dataclasses for QRForge."""
 
 from __future__ import annotations
 

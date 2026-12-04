@@ -56,7 +56,7 @@ def create_application(argv: list[str] | None = None) -> tuple[QApplication, Mai
 
 
 def main() -> int:
-    """Launch the QR Code Studio desktop application."""
+    """Launch the QRForge desktop application."""
     app, window = create_application()
     window.show()
     return app.exec()

@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-APP_NAME = "QR Code Studio"
+APP_NAME = "QRForge"
 APP_VERSION = "1.0.0"
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
