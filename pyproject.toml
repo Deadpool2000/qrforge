@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qr-generator"
+version = "1.0.0"
+description = "Professional PyQt6 desktop application for generating customizable QR codes."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "PyQt6>=6.5.0",
+    "qrcode>=7.4",
+    "Pillow>=10.0.0",
+]
+
+[project.scripts]
+qr-generator = "qr_generator.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
