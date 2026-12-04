@@ -122,7 +122,7 @@
 
         <!-- Body -->
         <main class="app-body">
-            <!-- Type Selector Bar -->
+            <!-- Type Selector Bar (Desktop) -->
             <nav class="type-selector" aria-label="QR Code Types">
                 <button type="button" class="type-btn active" data-type="url">URL</button>
                 <button type="button" class="type-btn" data-type="contact">Contact</button>
@@ -131,6 +131,19 @@
                 <button type="button" class="type-btn" data-type="phone">Phone</button>
                 <button type="button" class="type-btn" data-type="custom">Custom</button>
             </nav>
+
+            <!-- Type Selector Dropdown (Mobile & Tablet) -->
+            <div class="mobile-type-bar">
+                <label class="mobile-type-label" for="mobileTypeSelect">QR Type</label>
+                <select id="mobileTypeSelect" class="select-control mobile-type-select" aria-label="Select QR Code Type">
+                    <option value="url" selected>URL — Website Link</option>
+                    <option value="contact">Contact — vCard 3.0</option>
+                    <option value="social">Social — Social Media</option>
+                    <option value="plain_text">Plain Text — Message / Note</option>
+                    <option value="phone">Phone — Direct Dial</option>
+                    <option value="custom">Custom — Wi-Fi, Email, SMS, Geo, Raw</option>
+                </select>
+            </div>
 
             <!-- Two-column Content Row -->
             <div class="content-row">

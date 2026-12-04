@@ -1,8 +1,8 @@
 # QRForge
 
-A free, open-source, offline desktop and client-side web QR code generator built with **Python (PyQt6, qrcode, Pillow)** and **HTML / CSS / JavaScript / jQuery**. Create crisp, high-resolution QR codes with live previews, custom dimensions, and instant export to **PNG**, **JPG**, or **WEBP**.
+A free, open-source, offline desktop and web QR code generator. Create crisp, high-resolution QR codes with live previews, custom dimensions, and instant export to **PNG**, **JPG**, or **WEBP**.
 
-- **Live Web App**: [qrforge-zeta.vercel.app](https://qrforge-zeta.vercel.app/)
+- **Web App**: [qrforge-zeta.vercel.app](https://qrforge-zeta.vercel.app/)
 
 <p align="center">
   <img width="1180" height="688" alt="QRForge - Free Open-Source Offline QR Code Generator" src="https://github.com/user-attachments/assets/5f5ded68-1b12-404d-8c1b-b71148fdf4fe" />
@@ -107,24 +107,12 @@ PYTHONPATH=src QT_QPA_PLATFORM=offscreen python3 -m unittest discover -s tests -
 
 ---
 
-## Web Version (HTML / CSS / JS / jQuery)
+## Web Version
 
-QRForge includes a full-featured, **100% client-side web version** ([qrforge-zeta.vercel.app](https://qrforge-zeta.vercel.app/)) with the same UI, payload validation, and customization options:
+Access QRForge directly in your browser on desktop, tablet, or mobile — everything runs locally in your browser with no signup or server uploads:
 
-- **Zero Backend & 100% Offline-Ready**: All QR generation runs locally in your browser via HTML5 `<canvas>` with nearest-neighbor pixel scaling (`128`–`4096` px). Both **jQuery (`3.7.1`)** and **qrcode-generator (`2.0.4`)** are bundled locally in `web/vendor/`, so you can open `index.html` directly from anywhere without internet access.
-- **Export & Clipboard**: Download QR images directly in **PNG**, **JPG**, or **WEBP**, or click **Copy** to copy the rendered QR image to your clipboard.
-- **Responsive Mobile & Tablet UI**: Adapts cleanly to tablets and smartphones with sticky swipeable category tabs, touch-friendly controls, and quick **Preview QR** / **Edit Form** jump buttons.
-- **SEO & AI/LLM Ready**: Configured with canonical/OG/Twitter meta tags, `Schema.org` JSON-LD (`WebApplication` + `FAQPage`), `robots.txt`, `sitemap.xml`, and `llms.txt`.
-- **Web Files**:
-  - `index.html` — Main entry point (can be opened directly in any browser or hosted statically)
-  - `web/styles.css` — Desktop, tablet, and mobile responsive stylesheet
-  - `web/payloads.js` — Client-side payload builders & validation for all 6 QR types
-  - `web/qr.js` — Nearest-neighbor `<canvas>` QR renderer, file download, and clipboard copy
-  - `web/app.js` — jQuery UI controller
-  - `web/vendor/` — Local `jquery-3.7.1.min.js` and `qrcode.min.js`
-- **Deploy on Vercel**:
-  - `vercel.json` is included (`"framework": null`, `"buildCommand": ""`, `"outputDirectory": "."`).
-  - If importing in the Vercel dashboard alongside `requirements.txt`, select **Application Preset: Other** with empty Build/Install commands so Vercel serves `index.html` as a static site.
+- **Online**: Open [qrforge-zeta.vercel.app](https://qrforge-zeta.vercel.app/)
+- **Offline / Local**: Open `index.html` directly in any modern browser from anywhere (works offline as well).
 
 ---
 

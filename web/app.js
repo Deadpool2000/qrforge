@@ -255,24 +255,28 @@ $(function () {
         setStatusBar("Cleared current form");
     }
 
-    // Type selector tabs
-    $(".type-btn").on("click", function () {
-        if (typeof this.scrollIntoView === "function") {
-            this.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-        }
-
-        const nextType = $(this).data("type");
-        if (nextType === state.activeType) return;
+    function setActiveType(nextType) {
+        if (!nextType || nextType === state.activeType) return;
 
         state.activeType = nextType;
         $(".type-btn").removeClass("active");
-        $(this).addClass("active");
+        $(`.type-btn[data-type="${nextType}"]`).addClass("active");
+        $("#mobileTypeSelect").val(nextType);
 
         $(".form-pane").removeClass("active");
         $(`.form-pane[data-form="${nextType}"]`).addClass("active");
 
         clearBanner();
         refreshPreview();
+    }
+
+    // Type selector tabs (desktop) & dropdown (mobile/tablet)
+    $(".type-btn").on("click", function () {
+        setActiveType($(this).data("type"));
+    });
+
+    $("#mobileTypeSelect").on("change", function () {
+        setActiveType($(this).val());
     });
 
     // Mobile/tablet quick jump between form and preview
