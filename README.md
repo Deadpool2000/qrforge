@@ -1,6 +1,10 @@
 # QRForge
 
-A free, modern desktop QR code generator built with **Python**, **PyQt6**, **qrcode**, and **Pillow**. Create crisp, high-resolution QR codes with live previews, custom dimensions, and instant export to **PNG**, **JPG**, or **WEBP**.
+A free, open-source, offline desktop QR code generator built with **Python**, **PyQt6**, **qrcode**, and **Pillow**. Create crisp, high-resolution QR codes with live previews, custom dimensions, and instant export to **PNG**, **JPG**, or **WEBP**.
+
+<p align="center">
+  <img width="1180" height="688" alt="QRForge - Free Open-Source Offline QR Code Generator" src="https://github.com/user-attachments/assets/5f5ded68-1b12-404d-8c1b-b71148fdf4fe" />
+</p>
 
 ---
 
