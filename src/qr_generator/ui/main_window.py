@@ -138,7 +138,7 @@ class MainWindow(QMainWindow):
         body_layout.addLayout(content_row, 1)
         root.addWidget(body, 1)
 
-        self.statusBar().showMessage("Ready — Output folder: Output/")
+        self.statusBar().showMessage("Ready - Output folder: Output/")
         self._on_type_changed(QRType.URL)
 
     def current_form(self) -> BaseQRForm:

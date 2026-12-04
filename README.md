@@ -109,7 +109,7 @@ PYTHONPATH=src QT_QPA_PLATFORM=offscreen python3 -m unittest discover -s tests -
 
 ## Web Version
 
-Access QRForge directly in your browser on desktop, tablet, or mobile — everything runs locally in your browser with no signup or server uploads:
+Access QRForge directly in your browser on desktop, tablet, or mobile - everything runs locally in your browser with no signup or server uploads:
 
 - **Online**: Open [qrforge-zeta.vercel.app](https://qrforge-zeta.vercel.app/)
 - **Offline / Local**: Open `index.html` directly in any modern browser from anywhere (works offline as well).
