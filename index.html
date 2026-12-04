@@ -3,7 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>QRForge v1.0.0</title>
+    <title>QRForge — Free Online QR Code Generator (PNG, JPG, WEBP)</title>
+    <meta name="description" content="Free, privacy-first online QR code generator. Create high-resolution QR codes for URLs, vCard contacts, Wi-Fi, social links, text, and phone numbers in PNG, JPG, or WEBP.">
+    <meta name="keywords" content="qr code generator, free qr code generator, online qr code maker, custom qr code generator, vcard qr code generator, wifi qr code generator, url qr code, social media qr code, high resolution qr code, png qr code, webp qr code, client-side qr generator, no signup qr code, qrforge">
+    <meta name="author" content="Deadpool2000">
+    <meta name="application-name" content="QRForge">
+    <meta name="theme-color" content="#10b981">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+    <link rel="canonical" href="https://qrforge-zeta.vercel.app/">
+    <link rel="icon" type="image/svg+xml" href="web/favicon.svg">
+    <link rel="apple-touch-icon" href="web/og-image.png">
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="QRForge">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://qrforge-zeta.vercel.app/">
+    <meta property="og:title" content="QRForge — Free Online QR Code Generator (PNG, JPG, WEBP)">
+    <meta property="og:description" content="Generate crisp, high-resolution QR codes for URLs, Contacts (vCard 3.0), Socials, Wi-Fi, Plain Text, Phone, and Custom payloads. 100% client-side, free, and no signup required.">
+    <meta property="og:image" content="https://qrforge-zeta.vercel.app/web/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="QRForge — Free High-Resolution QR Code Generator">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="QRForge — Free Online QR Code Generator">
+    <meta name="twitter:description" content="Create high-resolution QR codes for URLs, vCard contacts, Wi-Fi, social links, text, and phone numbers in PNG, JPG, or WEBP. 100% client-side.">
+    <meta name="twitter:image" content="https://qrforge-zeta.vercel.app/web/og-image.png">
+
+    <!-- Structured Data (Schema.org for Search Engines & AI/LLMs) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "QRForge",
+          "url": "https://qrforge-zeta.vercel.app/",
+          "description": "Free, open-source, 100% client-side QR code generator for URLs, vCard 3.0 contacts, social media profiles, plain text, phone numbers, Wi-Fi networks, email, SMS, and geo coordinates.",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript and HTML5 Canvas",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "featureList": [
+            "URL QR code generator with automatic https:// normalization",
+            "vCard 3.0 Contact QR code generator with multiple URLs and live contact badge",
+            "Social media QR code presets for Facebook, YouTube, Instagram, WhatsApp, X, LinkedIn, Snapchat, TikTok, and Spotify",
+            "Plain text QR code generator with live character count",
+            "Direct-dial tel: Phone QR code generator",
+            "Custom QR templates for Wi-Fi (WIFI:), Email (mailto:), SMS (SMSTO:), Geo coordinates (geo:), and raw strings",
+            "Export crisp nearest-neighbor QR images from 128x128 to 4096x4096 px in PNG, JPG, and WEBP",
+            "Custom foreground and background colors, quiet-zone margin (0-12), and Reed-Solomon error correction (L, M, Q, H)"
+          ],
+          "sameAs": [
+            "https://github.com/Deadpool2000/qrforge"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is QRForge free and private?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. QRForge is completely free with no signup, no watermarks, and no tracking. All QR codes are generated 100% client-side in your browser so your URLs, Wi-Fi passwords, and contact details never leave your device."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What QR code types can I generate with QRForge?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "QRForge supports 6 QR categories: Website URLs, Contact cards (vCard 3.0), Social profiles (Facebook, YouTube, Instagram, WhatsApp, X, LinkedIn, Snapchat, TikTok, Spotify), Plain Text, Phone numbers (tel:), and Custom payloads including Wi-Fi, Email (mailto:), SMS (SMSTO:), and Geo coordinates (geo:)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What image formats and resolutions are supported?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You can export crisp, non-blurry QR codes in PNG, JPG, or WEBP at preset sizes (256, 512, 1024, 2048 px) or any custom resolution between 128x128 and 4096x4096 pixels, or copy the PNG image directly to your clipboard."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
     <link rel="stylesheet" href="web/styles.css">
 </head>
 <body>
@@ -396,6 +491,59 @@
         <!-- Status Bar -->
         <footer class="status-bar" id="statusBar">Ready — Client-side QR generation</footer>
     </div>
+
+    <!-- Below-the-fold Semantic Overview & FAQ for Search Engines and Users -->
+    <section class="seo-section" aria-label="About QRForge QR Code Generator">
+        <div class="seo-container">
+            <div class="card seo-card">
+                <h2 class="seo-heading">Free Client-Side QR Code Generator</h2>
+                <p class="seo-lead">
+                    <strong>QRForge</strong> is a fast, open-source online QR code generator that runs 100% inside your browser.
+                    Create crisp, scannable QR codes with no signup, no watermarks, no link expiration, and zero server uploads.
+                </p>
+                <div class="seo-grid">
+                    <div class="seo-feature">
+                        <h3>Website URL &amp; Social QR Codes</h3>
+                        <p>Encode website links with automatic <code>https://</code> normalization or generate social QR codes for Facebook, YouTube, Instagram, WhatsApp, X (Twitter), LinkedIn, Snapchat, TikTok, and Spotify.</p>
+                    </div>
+                    <div class="seo-feature">
+                        <h3>vCard 3.0 Contact &amp; Phone QR Codes</h3>
+                        <p>Build digital business card QR codes with name, job title, company, email, phone numbers, physical address, and multiple websites, or direct-dial <code>tel:</code> QR codes.</p>
+                    </div>
+                    <div class="seo-feature">
+                        <h3>Wi-Fi, Email, SMS, Geo &amp; Custom Payloads</h3>
+                        <p>Generate instant <code>WIFI:</code> network login QR codes, prefilled <code>mailto:</code> and <code>SMSTO:</code> messages, <code>geo:</code> coordinates, plain text, or custom URIs and JSON.</p>
+                    </div>
+                    <div class="seo-feature">
+                        <h3>High-Resolution PNG, JPG &amp; WEBP Export</h3>
+                        <p>Customize foreground and background colors, quiet-zone margin (0&ndash;12 modules), Reed-Solomon error correction (L, M, Q, H), and download sharp QR codes from 128&times;128 up to 4096&times;4096 px.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card seo-card">
+                <h2 class="seo-heading">Frequently Asked Questions</h2>
+                <div class="faq-list">
+                    <details class="faq-item" open>
+                        <summary>Is QRForge free and private?</summary>
+                        <p>Yes. QRForge is free, open-source, and generates every QR code locally in your browser using HTML5 Canvas. Your URLs, contact information, and Wi-Fi credentials are never uploaded to any server.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Do QRForge QR codes expire?</summary>
+                        <p>No. QRForge creates static QR codes that encode your data directly into the QR matrix, so they work forever with no redirect tracking or subscription limits.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How do I create a Wi-Fi or vCard Contact QR code?</summary>
+                        <p>Select <strong>Custom</strong> and choose <em>Wi-Fi Network (WIFI:)</em> to share your SSID and password, or select <strong>Contact</strong> to generate a standard vCard 3.0 QR code that smartphones save directly to contacts.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Which image formats and print sizes are supported?</summary>
+                        <p>You can download crisp nearest-neighbor rendered QR codes in <strong>PNG</strong>, <strong>JPG</strong>, or <strong>WEBP</strong> at 256, 512, 1024, 2048 px presets or any custom size up to 4096&times;4096 pixels for print and web.</p>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Libraries: jQuery & qrcode-generator (local) -->
     <script src="web/vendor/jquery-3.7.1.min.js"></script>

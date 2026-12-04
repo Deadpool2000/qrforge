@@ -1,0 +1,21 @@
+# QRForge
+
+> Free, open-source, 100% client-side online QR code generator for URLs, vCard 3.0 contacts, social media links, Wi-Fi, plain text, phone numbers, email, SMS, and geo coordinates.
+
+- **Web App**: https://qrforge-zeta.vercel.app/
+- **Source Code**: https://github.com/Deadpool2000/qrforge
+- **Pricing**: Free (no signup, no watermarks, no tracking, no expiration)
+- **Privacy**: All QR payloads and images are rendered locally in the browser using HTML5 Canvas
+
+## Supported QR Code Types
+- **URL**: Automatic `https://` normalization and URL validation
+- **Contact (vCard 3.0)**: Full contact fields (name, prefix, organization, title, email, phone, mobile, fax, address, and multiple dynamic URLs)
+- **Social**: Presets for Facebook, YouTube, Instagram, WhatsApp, X (Twitter), LinkedIn, Snapchat, TikTok, and Spotify (accepts full URLs or handles)
+- **Plain Text**: Multi-line arbitrary text with live character counter
+- **Phone**: Direct-dial `tel:` QR codes
+- **Custom**: Raw custom URI/JSON strings plus structured builders for Wi-Fi (`WIFI:`), Email (`mailto:`), SMS (`SMSTO:`), and Geo Coordinates (`geo:`)
+
+## Export & Customization Options
+- **Resolutions**: Presets (`256`, `512`, `1024`, `2048` px) or custom size from `128` to `4096` px with crisp nearest-neighbor scaling
+- **Formats**: PNG (`.png`), JPG (`.jpg`), WEBP (`.webp`), plus one-click clipboard PNG copy
+- **Styling**: Custom foreground/background hex colors, quiet-zone margin (`0`–`12` modules), and Reed-Solomon error correction (`L`, `M`, `Q`, `H`)
