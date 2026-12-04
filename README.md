@@ -105,6 +105,15 @@ PYTHONPATH=src QT_QPA_PLATFORM=offscreen python3 -m unittest discover -s tests -
 
 ---
 
+## Web Version (HTML / CSS / JS / jQuery)
+
+QRForge also includes a client-side web version with the same UI and features powered by **HTML**, **CSS**, **JavaScript**, **jQuery**, and **qrcode-generator**:
+
+- **Open locally**: Open `index.html` directly in any modern browser from anywhere.
+- **Deploy on Vercel**: Import the repository into Vercel — `vercel.json` is preconfigured to serve `index.html` and `web/` as a zero-build static site.
+
+---
+
 ## Author
 
 - **GitHub**: [github.com/Deadpool2000](https://github.com/Deadpool2000)

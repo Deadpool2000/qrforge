@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>QRForge v1.0.0</title>
+    <link rel="stylesheet" href="web/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Header Bar -->
+        <header class="header-bar">
+            <div class="header-title-col">
+                <h1 class="app-title">QRForge</h1>
+                <p class="app-subtitle">Generate high-resolution QR codes for URLs, Contacts, Socials, Text, Phone, and Custom payloads</p>
+            </div>
+            <div class="header-actions">
+                <button type="button" id="resetFormBtn" class="btn-secondary">Reset Current Form</button>
+                <a href="https://github.com/Deadpool2000/qrforge" target="_blank" rel="noopener noreferrer" class="btn-secondary github-btn" title="Check this project on GitHub">
+                    <svg class="github-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                        <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                    </svg>
+                    <span>Check this project on GitHub</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- Body -->
+        <main class="app-body">
+            <!-- Type Selector Bar -->
+            <nav class="type-selector" aria-label="QR Code Types">
+                <button type="button" class="type-btn active" data-type="url">URL</button>
+                <button type="button" class="type-btn" data-type="contact">Contact</button>
+                <button type="button" class="type-btn" data-type="social">Social</button>
+                <button type="button" class="type-btn" data-type="plain_text">Plain Text</button>
+                <button type="button" class="type-btn" data-type="phone">Phone</button>
+                <button type="button" class="type-btn" data-type="custom">Custom</button>
+            </nav>
+
+            <!-- Two-column Content Row -->
+            <div class="content-row">
+                <!-- Left Card: Input Forms -->
+                <section class="card form-card" id="formSection" aria-label="QR Content Form">
+                    <div class="mobile-form-bar">
+                        <span class="hint-label">Fill in details below</span>
+                        <button type="button" id="jumpToPreviewBtn" class="btn-secondary mobile-only-btn">Preview QR &darr;</button>
+                    </div>
+                    <div class="form-scroll">
+                        <!-- URL Form -->
+                        <div class="form-pane active" data-form="url">
+                            <div class="form-stack-v gap-12">
+                                <h2 class="section-title">Website URL</h2>
+                                <p class="hint-label">Enter any website or landing page link to encode into your QR code.</p>
+                                <div class="field-block">
+                                    <label class="field-label" for="urlInput">Destination URL <span class="req">*</span></label>
+                                    <input type="text" id="urlInput" class="input-control" placeholder="https://example.com" autocomplete="off">
+                                </div>
+                                <p class="hint-label">Tip: If you omit https://, it will be added automatically.</p>
+                            </div>
+                        </div>
+
+                        <!-- Contact Form -->
+                        <div class="form-pane" data-form="contact">
+                            <div class="form-stack-v gap-10">
+                                <div class="contact-header-row">
+                                    <div class="contact-title-box">
+                                        <h2 class="section-title">Share contact details easily</h2>
+                                        <p class="hint-label"><span class="req">*</span> Indicates required field</p>
+                                    </div>
+                                    <div class="contact-badge" id="contactBadge">
+                                        <div class="contact-initials" id="contactInitials">JD</div>
+                                        <div class="contact-badge-text">
+                                            <div class="contact-badge-name" id="badgeName">John Doe</div>
+                                            <div class="hint-label" id="badgeTitle">Your Title</div>
+                                            <div class="hint-label" id="badgeOrg">Your Organization</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="contact-grid">
+                                    <div class="field-block">
+                                        <label class="field-label" for="cFirstName">First name <span class="req">*</span></label>
+                                        <input type="text" id="cFirstName" class="input-control contact-field" placeholder="John">
+                                    </div>
+                                    <div class="field-block">
+                                        <label class="field-label" for="cLastName">Last name</label>
+                                        <input type="text" id="cLastName" class="input-control contact-field" placeholder="Doe">
+                                    </div>
+                                    <div class="field-block">
+                                        <label class="field-label" for="cPrefix">Prefix</label>
+                                        <input type="text" id="cPrefix" class="input-control contact-field" placeholder="Mr. / Dr.">
+                                    </div>
+                                    <div class="field-block">
+                                        <label class="field-label" for="cOrganization">Organization</label>
+                                        <input type="text" id="cOrganization" class="input-control contact-field" placeholder="Acme Corp">
+                                    </div>
+                                    <div class="field-block">
+                                        <label class="field-label" for="cJobTitle">Job title</label>
+                                        <input type="text" id="cJobTitle" class="input-control contact-field" placeholder="Software Engineer">
+                                    </div>
+                                    <div class="field-block">
+                                        <label class="field-label" for="cEmail">Email</label>
+                                        <input type="email" id="cEmail" class="input-control contact-field" placeholder="john@example.com">
+                                    </div>
+                                    <div class="field-block">
+                                        <label class="field-label" for="cPhone">Phone</label>
+                                        <input type="text" id="cPhone" class="input-control contact-field" placeholder="+1 555 010 2000">
+                                    </div>
+                                    <div class="field-block">
+                                        <label class="field-label" for="cMobile">Mobile phone</label>
+                                        <input type="text" id="cMobile" class="input-control contact-field" placeholder="+1 555 010 3000">
+                                    </div>
+                                    <div class="field-block">
+                                        <label class="field-label" for="cFax">Fax</label>
+                                        <input type="text" id="cFax" class="input-control contact-field" placeholder="+1 555 010 4000">
+                                    </div>
+                                    <div class="field-block">
+                                        <label class="field-label" for="cStreet">Street</label>
+                                        <input type="text" id="cStreet" class="input-control contact-field" placeholder="123 Main Street">
+                                    </div>
+                                    <div class="field-block">
+                                        <label class="field-label" for="cCity">City</label>
+                                        <input type="text" id="cCity" class="input-control contact-field" placeholder="San Francisco">
+                                    </div>
+                                    <div class="field-block">
+                                        <label class="field-label" for="cRegion">Region</label>
+                                        <input type="text" id="cRegion" class="input-control contact-field" placeholder="CA">
+                                    </div>
+                                    <div class="field-block">
+                                        <label class="field-label" for="cPostcode">Postcode</label>
+                                        <input type="text" id="cPostcode" class="input-control contact-field" placeholder="94105">
+                                    </div>
+                                    <div class="field-block">
+                                        <label class="field-label" for="cCountry">Country</label>
+                                        <input type="text" id="cCountry" class="input-control contact-field" placeholder="United States">
+                                    </div>
+                                </div>
+
+                                <div class="urls-header">
+                                    <span class="field-label">URL / Website / Social</span>
+                                    <button type="button" id="addContactUrlBtn" class="btn-secondary" title="Add another URL, website, or social link">+ Add URL</button>
+                                </div>
+                                <div id="contactUrlsContainer" class="urls-container">
+                                    <div class="url-row">
+                                        <input type="text" class="input-control contact-url-input" placeholder="https://yourwebsite.com or social profile">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Form -->
+                        <div class="form-pane" data-form="social">
+                            <div class="form-stack-v gap-14">
+                                <h2 class="section-title">Easily share any social link</h2>
+                                <div class="social-row" id="socialButtonsRow">
+                                    <button type="button" class="social-btn active" data-platform="facebook" title="Facebook" style="color: #1877F2;">FB</button>
+                                    <button type="button" class="social-btn" data-platform="youtube" title="YouTube" style="color: #FF0000;">YT</button>
+                                    <button type="button" class="social-btn" data-platform="instagram" title="Instagram" style="color: #E4405F;">IG</button>
+                                    <button type="button" class="social-btn" data-platform="whatsapp" title="WhatsApp" style="color: #25D366;">WA</button>
+                                    <button type="button" class="social-btn" data-platform="x" title="X (Twitter)" style="color: #111827;">X</button>
+                                    <button type="button" class="social-btn" data-platform="linkedin" title="LinkedIn" style="color: #0A66C2;">in</button>
+                                    <button type="button" class="social-btn" data-platform="snapchat" title="Snapchat" style="color: #D97706;">SC</button>
+                                    <button type="button" class="social-btn" data-platform="tiktok" title="TikTok" style="color: #0F172A;">TT</button>
+                                    <button type="button" class="social-btn" data-platform="spotify" title="Spotify" style="color: #1DB954;">SP</button>
+                                </div>
+                                <div class="field-block">
+                                    <label class="field-label" id="socialInputLabel" for="socialInput">Enter your Facebook URL</label>
+                                    <input type="text" id="socialInput" class="input-control" placeholder="Try something like https://facebook.com/yourname" autocomplete="off">
+                                </div>
+                                <p class="hint-label" id="socialExampleHint">Platform: Facebook  &bull;  Example: https://facebook.com/yourname</p>
+                                <p class="hint-label">Tip: Paste a full profile URL or just type your username/handle.</p>
+                            </div>
+                        </div>
+
+                        <!-- Plain Text Form -->
+                        <div class="form-pane" data-form="plain_text">
+                            <div class="form-stack-v gap-12">
+                                <h2 class="section-title">Plain Text</h2>
+                                <p class="hint-label">Enter any message, note, coupon code, or text snippet.</p>
+                                <div class="field-block">
+                                    <label class="field-label" for="plainTextInput">Text Content <span class="req">*</span></label>
+                                    <textarea id="plainTextInput" class="textarea-control plain-textarea" placeholder="Write your text here..."></textarea>
+                                </div>
+                                <div class="text-footer">
+                                    <span class="hint-label" id="charCountLabel">0 characters</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phone Form -->
+                        <div class="form-pane" data-form="phone">
+                            <div class="form-stack-v gap-12">
+                                <h2 class="section-title">Phone Number</h2>
+                                <p class="hint-label">Scanning this QR code opens the phone dialer ready to call this number.</p>
+                                <div class="field-block">
+                                    <label class="field-label" for="phoneInput">Phone Number <span class="req">*</span></label>
+                                    <input type="text" id="phoneInput" class="input-control" placeholder="+1 555 123 4567" autocomplete="off">
+                                </div>
+                                <p class="hint-label">Tip: Include the international country code (e.g. +1, +44, +91) for global compatibility.</p>
+                            </div>
+                        </div>
+
+                        <!-- Custom Form -->
+                        <div class="form-pane" data-form="custom">
+                            <div class="form-stack-v gap-12">
+                                <h2 class="section-title">Custom QR Payload</h2>
+                                <p class="hint-label">Encode any custom payload (JSON, deep link, UPI, custom URI) or pick a structured template.</p>
+                                <div class="field-block">
+                                    <label class="field-label" for="customTemplateSelect">Payload Mode</label>
+                                    <select id="customTemplateSelect" class="select-control">
+                                        <option value="raw">Custom Raw Data / URI</option>
+                                        <option value="wifi">Wi-Fi Network (WIFI:)</option>
+                                        <option value="email">Email Message (mailto:)</option>
+                                        <option value="sms">SMS Message (SMSTO:)</option>
+                                        <option value="geo">Geo Location (geo:)</option>
+                                    </select>
+                                </div>
+
+                                <!-- Custom Sub-pages -->
+                                <div class="custom-subpane active" data-template="raw">
+                                    <div class="field-block">
+                                        <label class="field-label" for="customRawInput">Raw Payload <span class="req">*</span></label>
+                                        <textarea id="customRawInput" class="textarea-control raw-textarea" placeholder="Enter raw string, JSON, custom URI scheme (e.g. myapp://open?id=42)..."></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="custom-subpane" data-template="wifi">
+                                    <div class="form-stack-v gap-10">
+                                        <div class="field-block">
+                                            <label class="field-label" for="wifiSsid">Network Name (SSID) <span class="req">*</span></label>
+                                            <input type="text" id="wifiSsid" class="input-control" placeholder="MyHomeWiFi">
+                                        </div>
+                                        <div class="split-row-1-2">
+                                            <div class="field-block">
+                                                <label class="field-label" for="wifiSecurity">Security</label>
+                                                <select id="wifiSecurity" class="select-control">
+                                                    <option value="WPA">WPA</option>
+                                                    <option value="WEP">WEP</option>
+                                                    <option value="nopass">nopass</option>
+                                                </select>
+                                            </div>
+                                            <div class="field-block">
+                                                <label class="field-label" for="wifiPassword">Password</label>
+                                                <input type="text" id="wifiPassword" class="input-control" placeholder="Network password">
+                                            </div>
+                                        </div>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="wifiHidden">
+                                            <span>Hidden SSID</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="custom-subpane" data-template="email">
+                                    <div class="form-stack-v gap-10">
+                                        <div class="field-block">
+                                            <label class="field-label" for="emailTo">Recipient Email <span class="req">*</span></label>
+                                            <input type="email" id="emailTo" class="input-control" placeholder="hello@example.com">
+                                        </div>
+                                        <div class="field-block">
+                                            <label class="field-label" for="emailSubject">Subject</label>
+                                            <input type="text" id="emailSubject" class="input-control" placeholder="Subject line">
+                                        </div>
+                                        <div class="field-block">
+                                            <label class="field-label" for="emailBody">Body</label>
+                                            <textarea id="emailBody" class="textarea-control email-textarea" placeholder="Optional email message body..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="custom-subpane" data-template="sms">
+                                    <div class="form-stack-v gap-10">
+                                        <div class="field-block">
+                                            <label class="field-label" for="smsNumber">Recipient Phone <span class="req">*</span></label>
+                                            <input type="text" id="smsNumber" class="input-control" placeholder="+1 555 123 4567">
+                                        </div>
+                                        <div class="field-block">
+                                            <label class="field-label" for="smsMessage">Message</label>
+                                            <textarea id="smsMessage" class="textarea-control sms-textarea" placeholder="Prefilled SMS message..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="custom-subpane" data-template="geo">
+                                    <div class="split-row-equal">
+                                        <div class="field-block">
+                                            <label class="field-label" for="geoLat">Latitude <span class="req">*</span></label>
+                                            <input type="text" id="geoLat" class="input-control" placeholder="37.7749">
+                                        </div>
+                                        <div class="field-block">
+                                            <label class="field-label" for="geoLon">Longitude <span class="req">*</span></label>
+                                            <input type="text" id="geoLon" class="input-control" placeholder="-122.4194">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right Card: Live Preview & Export -->
+                <aside class="card preview-card" id="previewSection" aria-label="Preview and Export">
+                    <div class="preview-header-row">
+                        <h2 class="section-title preview-card-title">Preview &amp; Export</h2>
+                        <button type="button" id="backToFormBtn" class="btn-secondary mobile-only-btn">&uarr; Edit Form</button>
+                    </div>
+
+                    <div class="preview-scroll">
+                        <div class="preview-frame" id="previewFrame">
+                            <canvas id="qrPreviewCanvas" class="qr-preview-canvas hidden" width="220" height="220"></canvas>
+                            <p id="previewPlaceholder" class="preview-placeholder">Fill in the fields to preview your QR code</p>
+                        </div>
+
+                        <div id="statusBanner" class="status-banner hidden" role="status"></div>
+
+                        <div class="export-grid">
+                            <div class="field-block">
+                                <label class="field-label" for="sizePresetSelect">Size Preset</label>
+                                <select id="sizePresetSelect" class="select-control">
+                                    <option value="256">256 &times; 256 px</option>
+                                    <option value="512" selected>512 &times; 512 px</option>
+                                    <option value="1024">1024 &times; 1024 px</option>
+                                    <option value="2048">2048 &times; 2048 px</option>
+                                    <option value="custom">Custom</option>
+                                </select>
+                            </div>
+                            <div class="field-block">
+                                <label class="field-label" for="customSizeInput">Custom Size (px)</label>
+                                <div class="input-with-suffix">
+                                    <input type="number" id="customSizeInput" class="input-control" min="128" max="4096" step="32" value="512">
+                                    <span class="input-suffix">px</span>
+                                </div>
+                            </div>
+                            <div class="field-block">
+                                <label class="field-label" for="formatSelect">Image Format</label>
+                                <select id="formatSelect" class="select-control">
+                                    <option value="png" selected>PNG (.png)</option>
+                                    <option value="jpg">JPG (.jpg)</option>
+                                    <option value="webp">WEBP (.webp)</option>
+                                </select>
+                            </div>
+                            <div class="field-block">
+                                <label class="field-label" for="ecSelect">Error Correction</label>
+                                <select id="ecSelect" class="select-control">
+                                    <option value="L">L (7% recovery)</option>
+                                    <option value="M" selected>M (15% recovery)</option>
+                                    <option value="Q">Q (25% recovery)</option>
+                                    <option value="H">H (30% recovery)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="style-row">
+                            <label class="color-btn-wrap" title="Select QR Foreground Color">
+                                <input type="color" id="fgColorInput" class="hidden-color-input" value="#111827">
+                                <span class="btn-secondary color-btn" id="fgColorBtn">
+                                    <span class="color-swatch" id="fgSwatch" style="background-color: #111827;"></span>
+                                    <span id="fgColorText">FG #111827</span>
+                                </span>
+                            </label>
+                            <label class="color-btn-wrap" title="Select QR Background Color">
+                                <input type="color" id="bgColorInput" class="hidden-color-input" value="#FFFFFF">
+                                <span class="btn-secondary color-btn" id="bgColorBtn">
+                                    <span class="color-swatch" id="bgSwatch" style="background-color: #FFFFFF;"></span>
+                                    <span id="bgColorText">BG #FFFFFF</span>
+                                </span>
+                            </label>
+                            <div class="margin-input-wrap">
+                                <span class="margin-prefix">Margin:</span>
+                                <input type="number" id="borderInput" class="margin-number" min="0" max="12" value="4" aria-label="QR quiet-zone margin in modules">
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label class="field-label" for="filenameInput">Custom File Name</label>
+                            <div class="inline-action-row">
+                                <input type="text" id="filenameInput" class="input-control" placeholder="my_qr_code" value="qr_code">
+                                <button type="button" id="autoNameBtn" class="btn-secondary" title="Suggest filename from current QR content">Auto</button>
+                            </div>
+                        </div>
+
+                        <div class="target-row">
+                            <span class="hint-label">Client-side export</span>
+                            <span class="hint-label target-hint" id="targetHint">qr_code.png (512&times;512)</span>
+                        </div>
+                    </div>
+
+                    <div class="preview-actions">
+                        <button type="button" id="saveQrBtn" class="btn-primary">Generate &amp; Save QR Code</button>
+                        <button type="button" id="copyImageBtn" class="btn-secondary copy-action-btn" title="Copy QR image to clipboard">Copy</button>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <!-- Status Bar -->
+        <footer class="status-bar" id="statusBar">Ready — Client-side QR generation</footer>
+    </div>
+
+    <!-- Libraries: jQuery & qrcode-generator (local) -->
+    <script src="web/vendor/jquery-3.7.1.min.js"></script>
+    <script src="web/vendor/qrcode.min.js"></script>
+
+    <!-- App Modules -->
+    <script src="web/payloads.js"></script>
+    <script src="web/qr.js"></script>
+    <script src="web/app.js"></script>
+</body>
+</html>
